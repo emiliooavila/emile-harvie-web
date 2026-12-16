@@ -63,6 +63,11 @@ npm run preview   # previsualizar el build
 - Home completa con secciones: Transmisión, Manifiesto, La novela, El universo, El autor y La señal, con contenido de ejemplo.
 - Responsive, accesible (skip link, foco visible, roles, `prefers-reduced-motion`) y build estático verificado.
 
+### Fase 1.1 ✅
+
+- Paleta actualizada de ámbar a **rojo neón** (`--color-signal: #ff1e3c`) en interfaz, escena 3D, halos y favicon.
+- Barra de herramientas de desarrollo de Astro desactivada (`devToolbar: { enabled: false }`).
+
 ### Pendiente para siguientes fases
 
 - **Fase 2:** Content Collections (`books`, `lore`), páginas `/novela`, `/universo`, `/autor`, SEO/OG y canal de suscripción.
