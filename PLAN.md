@@ -4,7 +4,7 @@
 
 La web no se presenta como "página de autor", sino como **un expediente de transmisión**: el visitante entra en una consola orbital que está descifrando un artefacto (el render 3D) y, a medida que hace scroll, la transmisión se descifra y revela la voz de Emile y su próxima novela.
 
-- **Atmósfera:** fondo obsidiana, brillo ámbar neón, grano cinematográfico y vignette.
+- **Atmósfera:** fondo obsidiana, brillo rojo neón, grano cinematográfico y vignette.
 - **Tipografías:** *Syne* (títulos), *JetBrains Mono* (datos HUD), *Newsreader* (fragmentos de lectura). Autohospedadas.
 - **Regla de oro:** el 3D no es decoración; el artefacto cambia de posición, luz y forma según el capítulo.
 

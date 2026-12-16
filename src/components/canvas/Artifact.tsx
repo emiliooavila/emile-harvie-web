@@ -27,7 +27,7 @@ const POSES: Pose[] = [
   { x: 0.0, y: 0.15, z: 0.9, s: 0.55, rx: 0.0, ry: 0.0 },
 ];
 
-const COLOR_A = new THREE.Color('#ffb347');
+const COLOR_A = new THREE.Color('#ff1e3c');
 const COLOR_B = new THREE.Color('#62e6ff');
 
 const damp = THREE.MathUtils.damp;
@@ -208,7 +208,7 @@ export default function Artifact() {
 
       <mesh ref={ringARef} rotation={[Math.PI / 2.3, 0.3, 0]}>
         <torusGeometry args={[1.95, 0.006, 8, 160]} />
-        <meshBasicMaterial color="#ffb347" toneMapped={false} transparent opacity={0.85} />
+        <meshBasicMaterial color="#ff1e3c" toneMapped={false} transparent opacity={0.9} />
       </mesh>
       <mesh ref={ringBRef} rotation={[Math.PI / 1.7, -0.5, 0.4]}>
         <torusGeometry args={[2.25, 0.004, 8, 160]} />
@@ -216,13 +216,13 @@ export default function Artifact() {
       </mesh>
       <mesh ref={satRef}>
         <sphereGeometry args={[0.035, 12, 12]} />
-        <meshBasicMaterial color="#ffd28a" toneMapped={false} />
+        <meshBasicMaterial color="#ff6b7d" toneMapped={false} />
       </mesh>
 
       <points ref={pointsRef} geometry={particlesGeometry}>
         <pointsMaterial
           size={0.022}
-          color="#ffcf8a"
+          color="#ff7b88"
           transparent
           opacity={0.65}
           sizeAttenuation

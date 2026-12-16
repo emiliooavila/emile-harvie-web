@@ -8,8 +8,8 @@
   --color-ink: #0b0b11;
   --color-bone: #ede8dd;
   --color-mute: #8b8b9c;
-  --color-signal: #ffb347;
-  --color-signal-soft: #ffd28a;
+  --color-signal: #ff1e3c;
+  --color-signal-soft: #ff7a88;
   --color-ion: #62e6ff;
   --color-line: rgba(237, 232, 221, 0.14);
 
@@ -30,11 +30,11 @@
     0%,
     100% {
       opacity: 1;
-      box-shadow: 0 0 0 0 rgba(255, 179, 71, 0.55);
+      box-shadow: 0 0 0 0 rgba(255, 30, 60, 0.55);
     }
     50% {
       opacity: 0.55;
-      box-shadow: 0 0 0 6px rgba(255, 179, 71, 0);
+      box-shadow: 0 0 0 6px rgba(255, 30, 60, 0);
     }
   }
 }
@@ -160,12 +160,12 @@ html.lenis body {
   .btn-primary {
     background: var(--color-signal);
     color: var(--color-void);
-    box-shadow: 0 0 0 0 rgba(255, 179, 71, 0);
+    box-shadow: 0 0 0 0 rgba(255, 30, 60, 0);
   }
 
   .btn-primary:hover {
     background: var(--color-signal-soft);
-    box-shadow: 0 0 34px rgba(255, 179, 71, 0.35);
+    box-shadow: 0 0 34px rgba(255, 30, 60, 0.45);
   }
 
   .btn-primary:disabled {
@@ -240,7 +240,7 @@ html.lenis body {
   z-index: 1;
   pointer-events: none;
   background:
-    radial-gradient(60% 50% at 78% 18%, rgba(255, 179, 71, 0.1), transparent 60%),
+    radial-gradient(60% 50% at 78% 18%, rgba(255, 30, 60, 0.14), transparent 60%),
     radial-gradient(50% 45% at 12% 82%, rgba(98, 230, 255, 0.07), transparent 65%);
 }
 
