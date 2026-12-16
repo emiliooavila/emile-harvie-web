@@ -1,0 +1,73 @@
+---
+import '../styles/global.css';
+import Scene from '../components/canvas/Scene';
+import BootOverlay from '../components/hud/BootOverlay.astro';
+import Navbar from '../components/hud/Navbar.astro';
+import HudFrame from '../components/hud/HudFrame.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Emile Harvie — Transmisión 001',
+  description = 'Expediente de transmisión de Emile Harvie: una nueva novela se aproxima. Una experiencia que no se lee como una web, se descifra.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#050507" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      (function () {
+        try {
+          if (
+            !sessionStorage.getItem('eh:booted') &&
+            !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          ) {
+            document.documentElement.classList.add('is-booting');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-void font-mono text-bone antialiased">
+    <BootOverlay />
+
+    <!-- Enlace de salto para teclado -->
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[110] focus:bg-signal focus:px-4 focus:py-2 focus:text-void"
+      >Saltar al contenido</a
+    >
+
+    <!-- Capa decorativa sobre el canvas -->
+    <div class="backdrop-fx" aria-hidden="true"></div>
+
+    <!-- Motor 3D (isla React, solo cliente) -->
+    <Scene client:only="react" />
+
+    <Navbar />
+    <HudFrame />
+
+    <main id="contenido" class="relative z-10">
+      <slot />
+    </main>
+
+    <script>
+      import '../scripts/scroll';
+    </script>
+  </body>
+</html>
