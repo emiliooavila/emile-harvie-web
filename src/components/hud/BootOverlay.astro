@@ -1,0 +1,79 @@
+---
+// Secuencia de arranque. Se muestra una vez por sesión y se omite con
+// prefers-reduced-motion. La clase `is-booting` la añade un script inline en <head>.
+---
+<div class="boot" data-boot role="dialog" aria-label="Secuencia de inicio" aria-modal="true">
+  <div class="boot__inner">
+    <div class="boot__meta">
+      <span>EH-001 // TERMINAL DE DESCIFRADO</span>
+      <span data-boot-pct>000%</span>
+    </div>
+    <div class="boot__lines">
+      <p>&gt; INICIANDO NODO EH-001</p>
+      <p>&gt; CALIBRANDO SENSORES ÓPTICOS</p>
+      <p>&gt; DESCIFRANDO ARTEFACTO <span class="text-signal">[SEÑAL PARCIAL]</span></p>
+      <p>&gt; TRANSMISIÓN LISTA<span class="animate-blink">_</span></p>
+    </div>
+    <div class="boot__bar"><span></span></div>
+    <p class="boot__hint">PULSA EN CUALQUIER LUGAR PARA OMITIR</p>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var root = document.documentElement;
+    var boot = document.querySelector('[data-boot]');
+    if (!boot) return;
+
+    if (!root.classList.contains('is-booting')) {
+      boot.setAttribute('hidden', '');
+      boot.style.display = 'none';
+      return;
+    }
+
+    var finished = false;
+    var pct = boot.querySelector('[data-boot-pct]');
+    var frame;
+    var start = performance.now();
+
+    function tick(now) {
+      var p = Math.min(1, (now - start) / 1900);
+      if (pct) pct.textContent = String(Math.round(p * 100)).padStart(3, '0') + '%';
+      if (p < 1 && !finished) frame = requestAnimationFrame(tick);
+    }
+    frame = requestAnimationFrame(tick);
+
+    function finish() {
+      if (finished) return;
+      finished = true;
+      cancelAnimationFrame(frame);
+      try {
+        sessionStorage.setItem('eh:booted', '1');
+      } catch (e) {}
+      root.classList.remove('is-booting');
+      boot.classList.add('is-done');
+      window.setTimeout(function () {
+        boot.setAttribute('hidden', '');
+        boot.style.display = 'none';
+      }, 650);
+      window.dispatchEvent(new CustomEvent('eh:booted'));
+    }
+
+    var timer = window.setTimeout(finish, 2300);
+    function skip() {
+      window.clearTimeout(timer);
+      finish();
+    }
+
+    boot.addEventListener('click', skip);
+    window.addEventListener(
+      'keydown',
+      function (e) {
+        if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') skip();
+      },
+      { once: true },
+    );
+    boot.tabIndex = -1;
+    boot.focus({ preventScroll: true });
+  })();
+</script>

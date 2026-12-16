@@ -1,0 +1,64 @@
+---
+import { site } from '../../data/site';
+---
+<header class="fixed inset-x-0 top-0 z-50">
+  <div
+    class="flex h-14 items-center justify-between gap-4 border-b border-line/70 bg-void/60 px-4 backdrop-blur-md md:px-6"
+  >
+    <a href="#transmision" class="group flex items-center gap-3" aria-label="Emile Harvie — inicio">
+      <span class="relative flex h-2.5 w-2.5">
+        <span class="absolute inline-flex h-full w-full animate-pulse-dot rounded-full bg-signal"></span>
+      </span>
+      <span
+        class="font-display text-sm font-bold uppercase tracking-[0.22em] text-bone transition-colors group-hover:text-signal-soft"
+        >Emile Harvie</span
+      >
+      <span class="hidden font-mono text-[10px] tracking-[0.2em] text-mute sm:inline">// {site.codename}</span>
+    </a>
+
+    <div class="hidden items-center gap-2 font-mono text-[10px] uppercase tracking-[0.28em] lg:flex">
+      <span class="text-mute/70">CANAL</span>
+      <span class="text-signal/90" data-chapter-label>00 / TRANSMISIÓN</span>
+    </div>
+
+    <nav
+      class="hidden items-center gap-5 font-mono text-[10px] uppercase tracking-[0.22em] text-bone/70 md:flex"
+      aria-label="Navegación principal"
+    >
+      {
+        site.nav.map((item) => (
+          <a href={`#${item.id}`} class="transition-colors hover:text-signal">
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-3 font-mono text-[10px] tracking-[0.16em] text-mute">
+      <span class="hidden sm:inline" data-clock>--:--:-- UTC</span>
+      <span
+        class="rounded-sm border border-signal/40 px-2 py-0.5 text-[9px] uppercase tracking-[0.2em] text-signal md:hidden"
+        data-chapter-short>00</span
+      >
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  (function () {
+    var els = document.querySelectorAll('[data-clock]');
+    function tick() {
+      var d = new Date();
+      var s = [d.getUTCHours(), d.getUTCMinutes(), d.getUTCSeconds()]
+        .map(function (n) {
+          return String(n).padStart(2, '0');
+        })
+        .join(':');
+      els.forEach(function (el) {
+        el.textContent = s + ' UTC';
+      });
+    }
+    tick();
+    setInterval(tick, 1000);
+  })();
+</script>
